@@ -1,4 +1,5 @@
 import me.modmuss50.mpp.ReleaseType
+import me.modmuss50.mpp.platforms.modrinth.ModrinthEnvironment
 
 plugins {
     alias(libs.plugins.multimod)
@@ -18,6 +19,8 @@ multimod {
         minecraft = libs.minecraft
     }
 
+    resourceConfiguration.defaults()
+
     neoForgeVersion = libs.versions.neoforge
 
     modPublishing {
@@ -30,6 +33,8 @@ multimod {
             accessToken = providers.gradleProperty("MODRINTH_API_TOKEN")
             projectId = providers.gradleProperty("modrinth_project_id")
             minecraftVersions.addAll(libs.versions.minecraft.release.get().split(","))
+
+            environment = ModrinthEnvironment.CLIENT_OR_SERVER
         }
 
         github {
